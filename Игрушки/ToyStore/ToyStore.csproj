@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net48</TargetFramework><UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion><RootNamespace>ToyStore</RootNamespace><AssemblyName>ToyStore</AssemblyName>
+    <ApplicationIcon>Resources\icon.ico</ApplicationIcon><GenerateDocumentationFile>true</GenerateDocumentationFile><NoWarn>1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="System.Data"/><Reference Include="System.Data.DataSetExtensions"/><Reference Include="System.Configuration"/></ItemGroup>
+  <ItemGroup><Compile Remove="Model1.Designer.cs"/></ItemGroup>
+  <ItemGroup><Resource Include="Resources\*"/></ItemGroup>
+  <ItemGroup><None Update="Images\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></None></ItemGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework"><HintPath>lib/EntityFramework.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="EntityFramework.SqlServer"><HintPath>lib/EntityFramework.SqlServer.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <None Update="Models/ToyStoreModel.edmx"><SubType>Designer</SubType></None>
+    <Compile Update="Models/ToyStoreModel.cs;Models/ToyStoreModel.Context.cs"><DependentUpon>ToyStoreModel.edmx</DependentUpon></Compile>
+  </ItemGroup>
+  <!-- Извлекаем встроенные метаданные из EDMX перед сборкой, также при сборке dotnet CLI. -->
+  <Target Name="EmbedEdmxMetadata" BeforeTargets="AssignTargetPaths">
+    <XmlPeek XmlInputPath="Models/ToyStoreModel.edmx" Query="/*/*[local-name()='Runtime']/*[local-name()='ConceptualModels']/*">
+      <Output TaskParameter="Result" ItemName="EdmxCsdl" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="Models/ToyStoreModel.edmx" Query="/*/*[local-name()='Runtime']/*[local-name()='StorageModels']/*">
+      <Output TaskParameter="Result" ItemName="EdmxSsdl" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="Models/ToyStoreModel.edmx" Query="/*/*[local-name()='Runtime']/*[local-name()='Mappings']/*">
+      <Output TaskParameter="Result" ItemName="EdmxMsl" />
+    </XmlPeek>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)ToyStoreModel.csdl" Lines="@(EdmxCsdl)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)ToyStoreModel.ssdl" Lines="@(EdmxSsdl)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)ToyStoreModel.msl" Lines="@(EdmxMsl)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <EmbeddedResource Include="$(IntermediateOutputPath)ToyStoreModel.csdl" LogicalName="Models.ToyStoreModel.csdl" />
+      <EmbeddedResource Include="$(IntermediateOutputPath)ToyStoreModel.ssdl" LogicalName="Models.ToyStoreModel.ssdl" />
+      <EmbeddedResource Include="$(IntermediateOutputPath)ToyStoreModel.msl" LogicalName="Models.ToyStoreModel.msl" />
+    </ItemGroup>
+  </Target>
+</Project>
