@@ -1,6 +1,0 @@
-_audit/
-**/obj/
-**/bin/
-**/restore_check/
-.vs/
-*.user
