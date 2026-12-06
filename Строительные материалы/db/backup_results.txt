@@ -1,0 +1,73 @@
+﻿Changed database context to 'master'.
+10 percent processed.
+20 percent processed.
+30 percent processed.
+40 percent processed.
+50 percent processed.
+60 percent processed.
+70 percent processed.
+80 percent processed.
+90 percent processed.
+100 percent processed.
+Processed 728 pages for database 'BikeDrivePractice', file 'BikeDrivePractice' on file 1.
+Processed 2 pages for database 'BikeDrivePractice', file 'BikeDrivePractice_log' on file 1.
+BACKUP DATABASE successfully processed 730 pages in 0.017 seconds (335.248 MB/sec).
+The backup set on file 1 is valid.
+Processed 728 pages for database 'BikeDrivePracticeRestoreCheck', file 'BikeDrivePractice' on file 1.
+Processed 2 pages for database 'BikeDrivePracticeRestoreCheck', file 'BikeDrivePractice_log' on file 1.
+RESTORE DATABASE successfully processed 730 pages in 0.007 seconds (814.174 MB/sec).
+Project   Entity     OriginalCount RestoredCount
+--------- ---------- ------------- -------------
+BikeDrive Products              10            10
+BikeDrive Users                 10            10
+BikeDrive Orders                10            10
+BikeDrive OrderItems            20            20
+BikeDrive: все 11 таблиц совпадают после полного восстановления
+10 percent processed.
+20 percent processed.
+30 percent processed.
+40 percent processed.
+50 percent processed.
+60 percent processed.
+70 percent processed.
+80 percent processed.
+90 percent processed.
+100 percent processed.
+Processed 728 pages for database 'ToyStorePractice', file 'ToyStorePractice' on file 1.
+Processed 2 pages for database 'ToyStorePractice', file 'ToyStorePractice_log' on file 1.
+BACKUP DATABASE successfully processed 730 pages in 0.023 seconds (247.792 MB/sec).
+The backup set on file 1 is valid.
+Processed 728 pages for database 'ToyStorePracticeRestoreCheck', file 'ToyStorePractice' on file 1.
+Processed 2 pages for database 'ToyStorePracticeRestoreCheck', file 'ToyStorePractice_log' on file 1.
+RESTORE DATABASE successfully processed 730 pages in 0.007 seconds (814.174 MB/sec).
+Project  Entity     OriginalCount RestoredCount
+-------- ---------- ------------- -------------
+ToyStore Products              10            10
+ToyStore Users                 10            10
+ToyStore Orders                10            10
+ToyStore OrderItems            20            20
+ToyStore: все 11 таблиц совпадают после полного восстановления
+10 percent processed.
+20 percent processed.
+30 percent processed.
+40 percent processed.
+50 percent processed.
+60 percent processed.
+70 percent processed.
+80 percent processed.
+90 percent processed.
+100 percent processed.
+Processed 728 pages for database 'BuildStorePractice', file 'BuildStorePractice' on file 1.
+Processed 2 pages for database 'BuildStorePractice', file 'BuildStorePractice_log' on file 1.
+BACKUP DATABASE successfully processed 730 pages in 0.016 seconds (356.201 MB/sec).
+The backup set on file 1 is valid.
+Processed 728 pages for database 'BuildStorePracticeRestoreCheck', file 'BuildStorePractice' on file 1.
+Processed 2 pages for database 'BuildStorePracticeRestoreCheck', file 'BuildStorePractice_log' on file 1.
+RESTORE DATABASE successfully processed 730 pages in 0.006 seconds (949.869 MB/sec).
+Project    Entity     OriginalCount RestoredCount
+---------- ---------- ------------- -------------
+BuildStore Products              30            30
+BuildStore Users                 10            10
+BuildStore Orders                10            10
+BuildStore OrderItems            20            20
+BuildStore: все 11 таблиц совпадают после полного восстановления

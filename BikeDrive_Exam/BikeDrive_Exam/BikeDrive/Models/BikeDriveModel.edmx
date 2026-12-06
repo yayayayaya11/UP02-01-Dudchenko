@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
+  <edmx:Runtime>
+    <edmx:StorageModels><Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" Namespace="BikeDriveModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2012">
+  <EntityContainer Name="BikeDriveModelStoreContainer">
+    <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" Table="Roles" />
+    <EntitySet Name="Categories" EntityType="Self.Categories" Schema="dbo" Table="Categories" />
+    <EntitySet Name="Manufacturers" EntityType="Self.Manufacturers" Schema="dbo" Table="Manufacturers" />
+    <EntitySet Name="Suppliers" EntityType="Self.Suppliers" Schema="dbo" Table="Suppliers" />
+    <EntitySet Name="Units" EntityType="Self.Units" Schema="dbo" Table="Units" />
+    <EntitySet Name="OrderStatuses" EntityType="Self.OrderStatuses" Schema="dbo" Table="OrderStatuses" />
+    <EntitySet Name="PickupPoints" EntityType="Self.PickupPoints" Schema="dbo" Table="PickupPoints" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" Table="Users" />
+    <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" Table="Products" />
+    <EntitySet Name="Orders" EntityType="Self.Orders" Schema="dbo" Table="Orders" />
+    <EntitySet Name="OrderItems" EntityType="Self.OrderItems" Schema="dbo" Table="OrderItems" />
+    <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles"><End Role="Role" EntitySet="Roles" /><End Role="User" EntitySet="Users" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Units" Association="Self.FK_Products_Units"><End Role="Unit" EntitySet="Units" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers"><End Role="Supplier" EntitySet="Suppliers" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers"><End Role="Manufacturer" EntitySet="Manufacturers" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Categories" Association="Self.FK_Products_Categories"><End Role="Category" EntitySet="Categories" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_PickupPoints" Association="Self.FK_Orders_PickupPoints"><End Role="PickupPoint" EntitySet="PickupPoints" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users"><End Role="User" EntitySet="Users" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_OrderStatuses" Association="Self.FK_Orders_OrderStatuses"><End Role="OrderStatus" EntitySet="OrderStatuses" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_OrderItems_Orders" Association="Self.FK_OrderItems_Orders"><End Role="Order" EntitySet="Orders" /><End Role="OrderItem" EntitySet="OrderItems" /></AssociationSet>
+    <AssociationSet Name="FK_OrderItems_Products" Association="Self.FK_OrderItems_Products"><End Role="Product" EntitySet="Products" /><End Role="OrderItem" EntitySet="OrderItems" /></AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Roles">
+    <Key><PropertyRef Name="RoleId" /></Key>
+    <Property Name="RoleId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    
+  </EntityType>
+  <EntityType Name="Categories">
+    <Key><PropertyRef Name="CategoryId" /></Key>
+    <Property Name="CategoryId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryName" Type="nvarchar" Nullable="false" MaxLength="100" />
+    
+  </EntityType>
+  <EntityType Name="Manufacturers">
+    <Key><PropertyRef Name="ManufacturerId" /></Key>
+    <Property Name="ManufacturerId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="ManufacturerName" Type="nvarchar" Nullable="false" MaxLength="100" />
+    
+  </EntityType>
+  <EntityType Name="Suppliers">
+    <Key><PropertyRef Name="SupplierId" /></Key>
+    <Property Name="SupplierId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="SupplierName" Type="nvarchar" Nullable="false" MaxLength="100" />
+    
+  </EntityType>
+  <EntityType Name="Units">
+    <Key><PropertyRef Name="UnitId" /></Key>
+    <Property Name="UnitId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="UnitName" Type="nvarchar" Nullable="false" MaxLength="20" />
+    
+  </EntityType>
+  <EntityType Name="OrderStatuses">
+    <Key><PropertyRef Name="OrderStatusId" /></Key>
+    <Property Name="OrderStatusId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    
+  </EntityType>
+  <EntityType Name="PickupPoints">
+    <Key><PropertyRef Name="PickupPointId" /></Key>
+    <Property Name="PickupPointId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Address" Type="nvarchar" Nullable="false" MaxLength="200" />
+    
+  </EntityType>
+  <EntityType Name="Users">
+    <Key><PropertyRef Name="UserId" /></Key>
+    <Property Name="UserId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="RoleId" Type="int" Nullable="false" />
+    <Property Name="LastName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="FirstName" Type="nvarchar" Nullable="false" MaxLength="50" />
+    <Property Name="MiddleName" Type="nvarchar" Nullable="true" MaxLength="50" />
+    <Property Name="Login" Type="nvarchar" Nullable="false" MaxLength="100" />
+    <Property Name="Password" Type="nvarchar" Nullable="false" MaxLength="50" />
+    
+  </EntityType>
+  <EntityType Name="Products">
+    <Key><PropertyRef Name="ProductId" /></Key>
+    <Property Name="ProductId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="Article" Type="nvarchar" Nullable="false" MaxLength="20" />
+    <Property Name="ProductName" Type="nvarchar" Nullable="false" MaxLength="200" />
+    <Property Name="UnitId" Type="int" Nullable="false" />
+    <Property Name="Price" Type="decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="SupplierId" Type="int" Nullable="false" />
+    <Property Name="ManufacturerId" Type="int" Nullable="false" />
+    <Property Name="CategoryId" Type="int" Nullable="false" />
+    <Property Name="Discount" Type="decimal" Nullable="false" Precision="5" Scale="2" />
+    <Property Name="StockQuantity" Type="int" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" Nullable="true" MaxLength="Max" />
+    <Property Name="PhotoPath" Type="nvarchar" Nullable="true" MaxLength="260" />
+    
+  </EntityType>
+  <EntityType Name="Orders">
+    <Key><PropertyRef Name="OrderId" /></Key>
+    <Property Name="OrderId" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+    <Property Name="OrderDate" Type="date" Nullable="false" />
+    <Property Name="DeliveryDate" Type="date" Nullable="false" />
+    <Property Name="PickupPointId" Type="int" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="PickupCode" Type="int" Nullable="false" />
+    <Property Name="OrderStatusId" Type="int" Nullable="false" />
+    
+  </EntityType>
+  <EntityType Name="OrderItems">
+    <Key><PropertyRef Name="OrderId" /><PropertyRef Name="ProductId" /></Key>
+    <Property Name="OrderId" Type="int" Nullable="false" />
+    <Property Name="ProductId" Type="int" Nullable="false" />
+    <Property Name="Quantity" Type="int" Nullable="false" />
+    
+  </EntityType>
+  <Association Name="FK_Users_Roles">
+    <End Role="Role" Type="Self.Roles" Multiplicity="1"></End>
+    <End Role="User" Type="Self.Users" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Role"><PropertyRef Name="RoleId" /></Principal><Dependent Role="User"><PropertyRef Name="RoleId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Units">
+    <End Role="Unit" Type="Self.Units" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Unit"><PropertyRef Name="UnitId" /></Principal><Dependent Role="Product"><PropertyRef Name="UnitId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Suppliers">
+    <End Role="Supplier" Type="Self.Suppliers" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Supplier"><PropertyRef Name="SupplierId" /></Principal><Dependent Role="Product"><PropertyRef Name="SupplierId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Manufacturers">
+    <End Role="Manufacturer" Type="Self.Manufacturers" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Manufacturer"><PropertyRef Name="ManufacturerId" /></Principal><Dependent Role="Product"><PropertyRef Name="ManufacturerId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Categories">
+    <End Role="Category" Type="Self.Categories" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Category"><PropertyRef Name="CategoryId" /></Principal><Dependent Role="Product"><PropertyRef Name="CategoryId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_PickupPoints">
+    <End Role="PickupPoint" Type="Self.PickupPoints" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="PickupPoint"><PropertyRef Name="PickupPointId" /></Principal><Dependent Role="Order"><PropertyRef Name="PickupPointId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_Users">
+    <End Role="User" Type="Self.Users" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="User"><PropertyRef Name="UserId" /></Principal><Dependent Role="Order"><PropertyRef Name="UserId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_OrderStatuses">
+    <End Role="OrderStatus" Type="Self.OrderStatuses" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.Orders" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="OrderStatus"><PropertyRef Name="OrderStatusId" /></Principal><Dependent Role="Order"><PropertyRef Name="OrderStatusId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderItems_Orders">
+    <End Role="Order" Type="Self.Orders" Multiplicity="1"><OnDelete Action="Cascade" /></End>
+    <End Role="OrderItem" Type="Self.OrderItems" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Order"><PropertyRef Name="OrderId" /></Principal><Dependent Role="OrderItem"><PropertyRef Name="OrderId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderItems_Products">
+    <End Role="Product" Type="Self.Products" Multiplicity="1"></End>
+    <End Role="OrderItem" Type="Self.OrderItems" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Product"><PropertyRef Name="ProductId" /></Principal><Dependent Role="OrderItem"><PropertyRef Name="ProductId" /></Dependent></ReferentialConstraint>
+  </Association>
+</Schema></edmx:StorageModels>
+    <edmx:ConceptualModels><Schema xmlns="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" Namespace="BikeDriveModel" Alias="Self">
+  <EntityContainer Name="BikeDriveEntities">
+    <EntitySet Name="Roles" EntityType="Self.Role" />
+    <EntitySet Name="Categories" EntityType="Self.Category" />
+    <EntitySet Name="Manufacturers" EntityType="Self.Manufacturer" />
+    <EntitySet Name="Suppliers" EntityType="Self.Supplier" />
+    <EntitySet Name="Units" EntityType="Self.Unit" />
+    <EntitySet Name="OrderStatuses" EntityType="Self.OrderStatus" />
+    <EntitySet Name="PickupPoints" EntityType="Self.PickupPoint" />
+    <EntitySet Name="Users" EntityType="Self.UserRow" />
+    <EntitySet Name="Products" EntityType="Self.ProductRow" />
+    <EntitySet Name="Orders" EntityType="Self.OrderRow" />
+    <EntitySet Name="OrderItems" EntityType="Self.OrderItemRow" />
+    <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles"><End Role="Role" EntitySet="Roles" /><End Role="User" EntitySet="Users" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Units" Association="Self.FK_Products_Units"><End Role="Unit" EntitySet="Units" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Suppliers" Association="Self.FK_Products_Suppliers"><End Role="Supplier" EntitySet="Suppliers" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Manufacturers" Association="Self.FK_Products_Manufacturers"><End Role="Manufacturer" EntitySet="Manufacturers" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Products_Categories" Association="Self.FK_Products_Categories"><End Role="Category" EntitySet="Categories" /><End Role="Product" EntitySet="Products" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_PickupPoints" Association="Self.FK_Orders_PickupPoints"><End Role="PickupPoint" EntitySet="PickupPoints" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_Users" Association="Self.FK_Orders_Users"><End Role="User" EntitySet="Users" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_Orders_OrderStatuses" Association="Self.FK_Orders_OrderStatuses"><End Role="OrderStatus" EntitySet="OrderStatuses" /><End Role="Order" EntitySet="Orders" /></AssociationSet>
+    <AssociationSet Name="FK_OrderItems_Orders" Association="Self.FK_OrderItems_Orders"><End Role="Order" EntitySet="Orders" /><End Role="OrderItem" EntitySet="OrderItems" /></AssociationSet>
+    <AssociationSet Name="FK_OrderItems_Products" Association="Self.FK_OrderItems_Products"><End Role="Product" EntitySet="Products" /><End Role="OrderItem" EntitySet="OrderItems" /></AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Role">
+    <Key><PropertyRef Name="RoleId" /></Key>
+    <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Users_Roles" FromRole="Role" ToRole="User" />
+  </EntityType>
+  <EntityType Name="Category">
+    <Key><PropertyRef Name="CategoryId" /></Key>
+    <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryName" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Categories" FromRole="Category" ToRole="Product" />
+  </EntityType>
+  <EntityType Name="Manufacturer">
+    <Key><PropertyRef Name="ManufacturerId" /></Key>
+    <Property Name="ManufacturerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ManufacturerName" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Manufacturers" FromRole="Manufacturer" ToRole="Product" />
+  </EntityType>
+  <EntityType Name="Supplier">
+    <Key><PropertyRef Name="SupplierId" /></Key>
+    <Property Name="SupplierId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SupplierName" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Suppliers" FromRole="Supplier" ToRole="Product" />
+  </EntityType>
+  <EntityType Name="Unit">
+    <Key><PropertyRef Name="UnitId" /></Key>
+    <Property Name="UnitId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UnitName" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Products" Relationship="Self.FK_Products_Units" FromRole="Unit" ToRole="Product" />
+  </EntityType>
+  <EntityType Name="OrderStatus">
+    <Key><PropertyRef Name="OrderStatusId" /></Key>
+    <Property Name="OrderStatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_OrderStatuses" FromRole="OrderStatus" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="PickupPoint">
+    <Key><PropertyRef Name="PickupPointId" /></Key>
+    <Property Name="PickupPointId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Address" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_PickupPoints" FromRole="PickupPoint" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="UserRow">
+    <Key><PropertyRef Name="UserId" /></Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleId" Type="Int32" Nullable="false" />
+    <Property Name="LastName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="FirstName" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="MiddleName" Type="String" Nullable="true" MaxLength="50" Unicode="true" FixedLength="false" />
+    <Property Name="Login" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="Password" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Role" Relationship="Self.FK_Users_Roles" FromRole="User" ToRole="Role" />
+    <NavigationProperty Name="Orders" Relationship="Self.FK_Orders_Users" FromRole="User" ToRole="Order" />
+  </EntityType>
+  <EntityType Name="ProductRow">
+    <Key><PropertyRef Name="ProductId" /></Key>
+    <Property Name="ProductId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Article" Type="String" Nullable="false" MaxLength="20" Unicode="true" FixedLength="false" />
+    <Property Name="ProductName" Type="String" Nullable="false" MaxLength="200" Unicode="true" FixedLength="false" />
+    <Property Name="UnitId" Type="Int32" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Nullable="false" Precision="10" Scale="2" />
+    <Property Name="SupplierId" Type="Int32" Nullable="false" />
+    <Property Name="ManufacturerId" Type="Int32" Nullable="false" />
+    <Property Name="CategoryId" Type="Int32" Nullable="false" />
+    <Property Name="Discount" Type="Decimal" Nullable="false" Precision="5" Scale="2" />
+    <Property Name="StockQuantity" Type="Int32" Nullable="false" />
+    <Property Name="Description" Type="String" Nullable="true" MaxLength="Max" Unicode="true" FixedLength="false" />
+    <Property Name="PhotoPath" Type="String" Nullable="true" MaxLength="260" Unicode="true" FixedLength="false" />
+    <NavigationProperty Name="Unit" Relationship="Self.FK_Products_Units" FromRole="Product" ToRole="Unit" />
+    <NavigationProperty Name="Supplier" Relationship="Self.FK_Products_Suppliers" FromRole="Product" ToRole="Supplier" />
+    <NavigationProperty Name="Manufacturer" Relationship="Self.FK_Products_Manufacturers" FromRole="Product" ToRole="Manufacturer" />
+    <NavigationProperty Name="Category" Relationship="Self.FK_Products_Categories" FromRole="Product" ToRole="Category" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Products" FromRole="Product" ToRole="OrderItem" />
+  </EntityType>
+  <EntityType Name="OrderRow">
+    <Key><PropertyRef Name="OrderId" /></Key>
+    <Property Name="OrderId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderDate" Type="DateTime" Nullable="false" />
+    <Property Name="DeliveryDate" Type="DateTime" Nullable="false" />
+    <Property Name="PickupPointId" Type="Int32" Nullable="false" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="PickupCode" Type="Int32" Nullable="false" />
+    <Property Name="OrderStatusId" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="PickupPoint" Relationship="Self.FK_Orders_PickupPoints" FromRole="Order" ToRole="PickupPoint" />
+    <NavigationProperty Name="User" Relationship="Self.FK_Orders_Users" FromRole="Order" ToRole="User" />
+    <NavigationProperty Name="OrderStatus" Relationship="Self.FK_Orders_OrderStatuses" FromRole="Order" ToRole="OrderStatus" />
+    <NavigationProperty Name="OrderItems" Relationship="Self.FK_OrderItems_Orders" FromRole="Order" ToRole="OrderItem" />
+  </EntityType>
+  <EntityType Name="OrderItemRow">
+    <Key><PropertyRef Name="OrderId" /><PropertyRef Name="ProductId" /></Key>
+    <Property Name="OrderId" Type="Int32" Nullable="false" />
+    <Property Name="ProductId" Type="Int32" Nullable="false" />
+    <Property Name="Quantity" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="Order" Relationship="Self.FK_OrderItems_Orders" FromRole="OrderItem" ToRole="Order" />
+    <NavigationProperty Name="Product" Relationship="Self.FK_OrderItems_Products" FromRole="OrderItem" ToRole="Product" />
+  </EntityType>
+  <Association Name="FK_Users_Roles">
+    <End Role="Role" Type="Self.Role" Multiplicity="1"></End>
+    <End Role="User" Type="Self.UserRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Role"><PropertyRef Name="RoleId" /></Principal><Dependent Role="User"><PropertyRef Name="RoleId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Units">
+    <End Role="Unit" Type="Self.Unit" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.ProductRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Unit"><PropertyRef Name="UnitId" /></Principal><Dependent Role="Product"><PropertyRef Name="UnitId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Suppliers">
+    <End Role="Supplier" Type="Self.Supplier" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.ProductRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Supplier"><PropertyRef Name="SupplierId" /></Principal><Dependent Role="Product"><PropertyRef Name="SupplierId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Manufacturers">
+    <End Role="Manufacturer" Type="Self.Manufacturer" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.ProductRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Manufacturer"><PropertyRef Name="ManufacturerId" /></Principal><Dependent Role="Product"><PropertyRef Name="ManufacturerId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Categories">
+    <End Role="Category" Type="Self.Category" Multiplicity="1"></End>
+    <End Role="Product" Type="Self.ProductRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Category"><PropertyRef Name="CategoryId" /></Principal><Dependent Role="Product"><PropertyRef Name="CategoryId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_PickupPoints">
+    <End Role="PickupPoint" Type="Self.PickupPoint" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.OrderRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="PickupPoint"><PropertyRef Name="PickupPointId" /></Principal><Dependent Role="Order"><PropertyRef Name="PickupPointId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_Users">
+    <End Role="User" Type="Self.UserRow" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.OrderRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="User"><PropertyRef Name="UserId" /></Principal><Dependent Role="Order"><PropertyRef Name="UserId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Orders_OrderStatuses">
+    <End Role="OrderStatus" Type="Self.OrderStatus" Multiplicity="1"></End>
+    <End Role="Order" Type="Self.OrderRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="OrderStatus"><PropertyRef Name="OrderStatusId" /></Principal><Dependent Role="Order"><PropertyRef Name="OrderStatusId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderItems_Orders">
+    <End Role="Order" Type="Self.OrderRow" Multiplicity="1"><OnDelete Action="Cascade" /></End>
+    <End Role="OrderItem" Type="Self.OrderItemRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Order"><PropertyRef Name="OrderId" /></Principal><Dependent Role="OrderItem"><PropertyRef Name="OrderId" /></Dependent></ReferentialConstraint>
+  </Association>
+  <Association Name="FK_OrderItems_Products">
+    <End Role="Product" Type="Self.ProductRow" Multiplicity="1"></End>
+    <End Role="OrderItem" Type="Self.OrderItemRow" Multiplicity="*" />
+    <ReferentialConstraint><Principal Role="Product"><PropertyRef Name="ProductId" /></Principal><Dependent Role="OrderItem"><PropertyRef Name="ProductId" /></Dependent></ReferentialConstraint>
+  </Association>
+</Schema></edmx:ConceptualModels>
+    <edmx:Mappings><Mapping xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+  <EntityContainerMapping StorageEntityContainer="BikeDriveModelStoreContainer" CdmEntityContainer="BikeDriveEntities">
+    <EntitySetMapping Name="Roles"><EntityTypeMapping TypeName="BikeDriveModel.Role"><MappingFragment StoreEntitySet="Roles">
+      <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+      <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Categories"><EntityTypeMapping TypeName="BikeDriveModel.Category"><MappingFragment StoreEntitySet="Categories">
+      <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+      <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Manufacturers"><EntityTypeMapping TypeName="BikeDriveModel.Manufacturer"><MappingFragment StoreEntitySet="Manufacturers">
+      <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
+      <ScalarProperty Name="ManufacturerName" ColumnName="ManufacturerName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Suppliers"><EntityTypeMapping TypeName="BikeDriveModel.Supplier"><MappingFragment StoreEntitySet="Suppliers">
+      <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+      <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Units"><EntityTypeMapping TypeName="BikeDriveModel.Unit"><MappingFragment StoreEntitySet="Units">
+      <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+      <ScalarProperty Name="UnitName" ColumnName="UnitName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="OrderStatuses"><EntityTypeMapping TypeName="BikeDriveModel.OrderStatus"><MappingFragment StoreEntitySet="OrderStatuses">
+      <ScalarProperty Name="OrderStatusId" ColumnName="OrderStatusId" />
+      <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="PickupPoints"><EntityTypeMapping TypeName="BikeDriveModel.PickupPoint"><MappingFragment StoreEntitySet="PickupPoints">
+      <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
+      <ScalarProperty Name="Address" ColumnName="Address" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Users"><EntityTypeMapping TypeName="BikeDriveModel.UserRow"><MappingFragment StoreEntitySet="Users">
+      <ScalarProperty Name="UserId" ColumnName="UserId" />
+      <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+      <ScalarProperty Name="LastName" ColumnName="LastName" />
+      <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+      <ScalarProperty Name="MiddleName" ColumnName="MiddleName" />
+      <ScalarProperty Name="Login" ColumnName="Login" />
+      <ScalarProperty Name="Password" ColumnName="Password" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Products"><EntityTypeMapping TypeName="BikeDriveModel.ProductRow"><MappingFragment StoreEntitySet="Products">
+      <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+      <ScalarProperty Name="Article" ColumnName="Article" />
+      <ScalarProperty Name="ProductName" ColumnName="ProductName" />
+      <ScalarProperty Name="UnitId" ColumnName="UnitId" />
+      <ScalarProperty Name="Price" ColumnName="Price" />
+      <ScalarProperty Name="SupplierId" ColumnName="SupplierId" />
+      <ScalarProperty Name="ManufacturerId" ColumnName="ManufacturerId" />
+      <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+      <ScalarProperty Name="Discount" ColumnName="Discount" />
+      <ScalarProperty Name="StockQuantity" ColumnName="StockQuantity" />
+      <ScalarProperty Name="Description" ColumnName="Description" />
+      <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="Orders"><EntityTypeMapping TypeName="BikeDriveModel.OrderRow"><MappingFragment StoreEntitySet="Orders">
+      <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+      <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+      <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+      <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
+      <ScalarProperty Name="UserId" ColumnName="UserId" />
+      <ScalarProperty Name="PickupCode" ColumnName="PickupCode" />
+      <ScalarProperty Name="OrderStatusId" ColumnName="OrderStatusId" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+    <EntitySetMapping Name="OrderItems"><EntityTypeMapping TypeName="BikeDriveModel.OrderItemRow"><MappingFragment StoreEntitySet="OrderItems">
+      <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+      <ScalarProperty Name="ProductId" ColumnName="ProductId" />
+      <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+    </MappingFragment></EntityTypeMapping></EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping></edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer>
+    <edmx:Connection><edmx:DesignerInfoPropertySet><edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" /></edmx:DesignerInfoPropertySet></edmx:Connection>
+    <edmx:Options><edmx:DesignerInfoPropertySet><edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None" /></edmx:DesignerInfoPropertySet></edmx:Options>
+    <edmx:Diagrams>
+      <edmx:Diagram Name="BikeDriveModel" DiagramId="92b26c5be23e409193b6e50c254fd7fd" ZoomLevel="70">
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.Role" Width="2.7" PointX="0" PointY="0" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.Category" Width="2.7" PointX="3.9" PointY="0" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.Manufacturer" Width="2.7" PointX="7.8" PointY="0" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.Supplier" Width="2.7" PointX="11.7" PointY="0" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.Unit" Width="2.7" PointX="0" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.OrderStatus" Width="2.7" PointX="3.9" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.PickupPoint" Width="2.7" PointX="7.8" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.UserRow" Width="2.7" PointX="11.7" PointY="4.5" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.ProductRow" Width="2.7" PointX="0" PointY="9" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.OrderRow" Width="2.7" PointX="3.9" PointY="9" IsExpanded="true" />
+        <edmx:EntityTypeShape EntityType="BikeDriveModel.OrderItemRow" Width="2.7" PointX="7.8" PointY="9" IsExpanded="true" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Users_Roles" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Products_Units" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Products_Suppliers" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Products_Manufacturers" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Products_Categories" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Orders_PickupPoints" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Orders_Users" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_OrderItems_Orders" ManuallyRouted="false" />
+        <edmx:AssociationConnector Association="BikeDriveModel.FK_OrderItems_Products" ManuallyRouted="false" />
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
