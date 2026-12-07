@@ -22,6 +22,41 @@ namespace BikeDrive
                 command.Parameters.AddWithValue("@p" + i, values[i] ?? DBNull.Value);
             return command;
         }
+
+        private static int SaveInTransaction(IsolationLevel isolation, Func<SqlConnection, SqlTransaction, int> save)
+        {
+            int id = 0;
+            Core.WithConnection(connection =>
+            {
+                using (var transaction = connection.BeginTransaction(isolation))
+                {
+                    id = save(connection, transaction);
+                    transaction.Commit();
+                }
+            });
+            return id;
+        }
+
+        private static int ReadSavedId(SqlCommand command, string missingMessage)
+        {
+            object id = command.ExecuteScalar();
+            if (id == null)
+                throw new InvalidOperationException(missingMessage);
+            return Convert.ToInt32(id);
+        }
+
+        private static void Execute(SqlConnection connection, SqlTransaction transaction, string sql, params object[] values)
+        {
+            using (var command = Command(connection, transaction, sql, values))
+                command.ExecuteNonQuery();
+        }
+
+        private static void Delete(string sql, int id)
+        {
+            RequireAdmin();
+            Core.WithConnection(connection => Execute(connection, null, sql, id));
+        }
+
         private static DataTable Query(string sql, params object[] values)
         {
             var table = new DataTable();
@@ -75,32 +110,23 @@ namespace BikeDrive
         public static void SaveProduct(Product product)
         {
             RequireAdmin();
-            Core.WithConnection(connection =>
+            product.ProductId = SaveInTransaction(IsolationLevel.Serializable, (connection, transaction) =>
             {
-                using (var transaction = connection.BeginTransaction(IsolationLevel.Serializable))
-                {
-                    product.ManufacturerId = EnsureLookup(connection, transaction, "Manufacturers", "ManufacturerId", "ManufacturerName", product.ManufacturerName);
-                    product.UnitId = EnsureLookup(connection, transaction, "Units", "UnitId", "UnitName", product.UnitName);
-                    string sql = product.ProductId == 0
-                        ? @"DECLARE @nextId int=(SELECT ISNULL(MAX(ProductId),0)+1 FROM Products WITH(UPDLOCK,HOLDLOCK));
-                            SET IDENTITY_INSERT Products ON;
-                            INSERT INTO Products(ProductId,Article,ProductName,UnitId,Price,SupplierId,ManufacturerId,CategoryId,Discount,StockQuantity,Description,PhotoPath)
-                            OUTPUT INSERTED.ProductId VALUES(@nextId,@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10);
-                            SET IDENTITY_INSERT Products OFF;"
-                        : @"UPDATE Products SET Article=@p0,ProductName=@p1,UnitId=@p2,Price=@p3,SupplierId=@p4,ManufacturerId=@p5,
-                            CategoryId=@p6,Discount=@p7,StockQuantity=@p8,Description=@p9,PhotoPath=@p10
-                            OUTPUT INSERTED.ProductId WHERE ProductId=@p11";
-                    using (var command = Command(connection, transaction, sql, product.Article, product.ProductName,
-                        product.UnitId, product.Price, product.SupplierId, product.ManufacturerId, product.CategoryId,
-                        product.Discount, product.StockQuantity, product.Description, product.PhotoPath, product.ProductId))
-                    {
-                        object id = command.ExecuteScalar();
-                        if (id == null)
-                            throw new InvalidOperationException("Товар уже удален. Обновите список.");
-                        product.ProductId = Convert.ToInt32(id);
-                    }
-                    transaction.Commit();
-                }
+                product.ManufacturerId = EnsureLookup(connection, transaction, "Manufacturers", "ManufacturerId", "ManufacturerName", product.ManufacturerName);
+                product.UnitId = EnsureLookup(connection, transaction, "Units", "UnitId", "UnitName", product.UnitName);
+                string sql = product.ProductId == 0
+                    ? @"DECLARE @nextId int=(SELECT ISNULL(MAX(ProductId),0)+1 FROM Products WITH(UPDLOCK,HOLDLOCK));
+                        SET IDENTITY_INSERT Products ON;
+                        INSERT INTO Products(ProductId,Article,ProductName,UnitId,Price,SupplierId,ManufacturerId,CategoryId,Discount,StockQuantity,Description,PhotoPath)
+                        OUTPUT INSERTED.ProductId VALUES(@nextId,@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,@p8,@p9,@p10);
+                        SET IDENTITY_INSERT Products OFF;"
+                    : @"UPDATE Products SET Article=@p0,ProductName=@p1,UnitId=@p2,Price=@p3,SupplierId=@p4,ManufacturerId=@p5,
+                        CategoryId=@p6,Discount=@p7,StockQuantity=@p8,Description=@p9,PhotoPath=@p10
+                        OUTPUT INSERTED.ProductId WHERE ProductId=@p11";
+                using (var command = Command(connection, transaction, sql, product.Article, product.ProductName,
+                    product.UnitId, product.Price, product.SupplierId, product.ManufacturerId, product.CategoryId,
+                    product.Discount, product.StockQuantity, product.Description, product.PhotoPath, product.ProductId))
+                    return ReadSavedId(command, "Товар уже удален. Обновите список.");
             });
         }
         public static bool IsProductInOrders(int productId)
@@ -109,12 +135,7 @@ namespace BikeDrive
         }
         public static void DeleteProduct(int productId)
         {
-            RequireAdmin();
-            Core.WithConnection(connection =>
-            {
-                using (var command = Command(connection, null, "DELETE FROM Products WHERE ProductId=@p0", productId))
-                    command.ExecuteNonQuery();
-            });
+            Delete("DELETE FROM Products WHERE ProductId=@p0", productId);
         }
         private static List<Lookup> Lookups(string sql)
         {
@@ -151,7 +172,8 @@ namespace BikeDrive
         {
             if (!Session.CanSearch)
                 throw new UnauthorizedAccessException("Заказы доступны менеджеру и администратору.");
-            var items = Query("SELECT oi.OrderId,p.Article,oi.Quantity FROM OrderItems oi JOIN Products p ON p.ProductId=oi.ProductId ORDER BY oi.OrderId,p.ProductId");
+            var items = Query("SELECT oi.OrderId,p.Article,oi.Quantity FROM OrderItems oi JOIN Products p ON p.ProductId=oi.ProductId ORDER BY oi.OrderId,p.ProductId")
+                .AsEnumerable().ToLookup(i => i.Field<int>("OrderId"));
             return Query(@"SELECT o.*,s.StatusName,p.Address,u.LastName+' '+u.FirstName+COALESCE(' '+u.MiddleName,'') ClientName
                 FROM Orders o JOIN OrderStatuses s ON s.OrderStatusId=o.OrderStatusId
                 JOIN PickupPoints p ON p.PickupPointId=o.PickupPointId JOIN Users u ON u.UserId=o.UserId ORDER BY o.OrderId")
@@ -167,7 +189,7 @@ namespace BikeDrive
                     PickupCode = r.Field<int>("PickupCode"),
                     OrderStatusId = r.Field<int>("OrderStatusId"),
                     StatusName = r.Field<string>("StatusName"),
-                    ArticleText = string.Join(", ", items.AsEnumerable().Where(i => i.Field<int>("OrderId") == r.Field<int>("OrderId"))
+                    ArticleText = string.Join(", ", items[r.Field<int>("OrderId")]
                         .SelectMany(i => new[] { i.Field<string>("Article"), i.Field<int>("Quantity").ToString() }))
                 }).ToList();
         }
@@ -185,45 +207,28 @@ namespace BikeDrive
             RequireAdmin();
             if (items == null || items.Count == 0 || items.Any(i => i.Quantity <= 0))
                 throw new ArgumentException("Добавьте хотя бы один товар с положительным количеством.");
-            Core.WithConnection(connection =>
+            order.OrderId = SaveInTransaction(IsolationLevel.ReadCommitted, (connection, transaction) =>
             {
-                using (var transaction = connection.BeginTransaction())
-                {
-                    string sql = order.OrderId == 0
-                        ? @"INSERT INTO Orders(OrderDate,DeliveryDate,PickupPointId,UserId,OrderStatusId,PickupCode)
-                            OUTPUT INSERTED.OrderId VALUES(@p0,@p1,@p2,@p3,@p4,@p5)"
-                        : @"UPDATE Orders SET OrderDate=@p0,DeliveryDate=@p1,PickupPointId=@p2,UserId=@p3,OrderStatusId=@p4
-                            OUTPUT INSERTED.OrderId WHERE OrderId=@p6";
-                    int id;
-                    using (var command = Command(connection, transaction, sql, order.OrderDate, order.DeliveryDate,
-                        order.PickupPointId, order.UserId, order.OrderStatusId, new Random().Next(1000,10000), order.OrderId))
-                    {
-                        object result = command.ExecuteScalar();
-                        if (result == null)
-                            throw new InvalidOperationException("Заказ уже удален. Обновите список.");
-                        id = Convert.ToInt32(result);
-                    }
-                    using (var command = Command(connection, transaction, "DELETE FROM OrderItems WHERE OrderId=@p0", id))
-                        command.ExecuteNonQuery();
-                    foreach (var item in items)
-                    {
-                        using (var command = Command(connection, transaction,
-                            "INSERT INTO OrderItems(OrderId,ProductId,Quantity) VALUES(@p0,@p1,@p2)", id, item.ProductId, item.Quantity))
-                            command.ExecuteNonQuery();
-                    }
-                    transaction.Commit();
-                    order.OrderId = id;
-                }
+                string sql = order.OrderId == 0
+                    ? @"INSERT INTO Orders(OrderDate,DeliveryDate,PickupPointId,UserId,OrderStatusId,PickupCode)
+                        OUTPUT INSERTED.OrderId VALUES(@p0,@p1,@p2,@p3,@p4,@p5)"
+                    : @"UPDATE Orders SET OrderDate=@p0,DeliveryDate=@p1,PickupPointId=@p2,UserId=@p3,OrderStatusId=@p4
+                        OUTPUT INSERTED.OrderId WHERE OrderId=@p6";
+                int id;
+                using (var command = Command(connection, transaction, sql, order.OrderDate, order.DeliveryDate,
+                    order.PickupPointId, order.UserId, order.OrderStatusId, new Random().Next(1000,10000), order.OrderId))
+                    id = ReadSavedId(command, "Заказ уже удален. Обновите список.");
+
+                Execute(connection, transaction, "DELETE FROM OrderItems WHERE OrderId=@p0", id);
+                foreach (var item in items)
+                    Execute(connection, transaction, "INSERT INTO OrderItems(OrderId,ProductId,Quantity) VALUES(@p0,@p1,@p2)",
+                        id, item.ProductId, item.Quantity);
+                return id;
             });
         }
         public static void DeleteOrder(int orderId)
         {
-            RequireAdmin();
-            Core.WithConnection(connection =>
-            {
-                using (var command = Command(connection, null, "DELETE FROM Orders WHERE OrderId=@p0", orderId))
-                    command.ExecuteNonQuery();
-            });
+            Delete("DELETE FROM Orders WHERE OrderId=@p0", orderId);
         }
         public static List<Lookup> GetStatuses()
         {
